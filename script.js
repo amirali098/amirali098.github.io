@@ -1,18 +1,21 @@
-const root = document.documentElement;
 const themeToggle = document.getElementById('themeToggle');
-const savedTheme = localStorage.getItem('resume-theme');
+const year = document.getElementById('year');
 
-if (savedTheme) {
-  root.dataset.theme = savedTheme;
+const savedTheme = localStorage.getItem('resume-theme');
+if (savedTheme === 'light') document.body.classList.add('light');
+
+function updateThemeButton() {
+  const isLight = document.body.classList.contains('light');
+  themeToggle.textContent = isLight ? '☾' : '◐';
+  themeToggle.setAttribute('aria-label', isLight ? 'فعال کردن تم تیره' : 'فعال کردن تم روشن');
 }
 
-themeToggle?.addEventListener('click', () => {
-  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-  root.dataset.theme = next;
-  localStorage.setItem('resume-theme', next);
+updateThemeButton();
+
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  localStorage.setItem('resume-theme', document.body.classList.contains('light') ? 'light' : 'dark');
+  updateThemeButton();
 });
 
-const yearNode = document.getElementById('year');
-if (yearNode) {
-  yearNode.textContent = new Date().getFullYear();
-}
+year.textContent = new Date().getFullYear();
