@@ -247,3 +247,13 @@ button.button { font-family: inherit; background: transparent; cursor: pointer; 
   .contact-links a { flex-direction: row; align-items: center; padding: 5px 10px; }
   footer { display: none; }
 }
+
+.lab { display: flex; flex-direction: column; }
+.lab p { color: var(--muted); font-size: .86rem; margin: 0 0 12px; }
+.lab-link { margin-top: auto; padding-top: 12px; color: var(--accent); font-size: .82rem; font-weight: 700; }
+@media print {
+  .lab p { margin-bottom: 4px; }
+  .lab .skill-icon { display: block; }
+  .lab-link { padding-top: 4px; }
+  #labs .hero-actions { display: flex; margin-top: 8px; }
+}
