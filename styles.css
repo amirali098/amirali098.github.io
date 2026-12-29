@@ -203,3 +203,47 @@ footer { min-height: 70px; display: flex; justify-content: space-between; align-
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+button.button { font-family: inherit; background: transparent; cursor: pointer; }
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body, body.light { color-scheme: light; --card: #fff; --card-solid: #fff; --line: #d7dee7; --text: #102033; --muted: #45566a; --accent: #087f78; --accent-2: #14759f; --accent-soft: #eef7f6; --shadow: none; background: #fff; font-size: 12px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ambient, .topbar, .hero-actions, .hero::after, .project-index { display: none; }
+  .resume-shell { width: 100%; margin: 0; }
+  .card { box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .hero { margin: 0; padding: 18px; min-height: auto; grid-template-columns: 1fr 150px; gap: 18px; }
+  .hero-profile { grid-row: auto; }
+  .hero-copy, .hero h2 { text-align: right; }
+  .hero h1 { font-size: 30px; }
+  .avatar-wrap { width: 130px; box-shadow: none; }
+  .quick-facts { display: flex; justify-content: flex-start; margin-top: 14px; }
+  .section-card, .project, .timeline-card, .target-card, .learning-card, .education-card, .contact { margin-top: 10px; padding: 16px; }
+  .skill-groups { grid-template-columns: 1fr 1fr; }
+  .two-column, .contact { grid-template-columns: 1fr; }
+  .project-grid { grid-template-columns: 1.4fr .6fr; }
+  .skill-group, .job, .target-card, .learning-card, .education-card, .contact, .project { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+
+@media print {
+  body, body.light { font-size: 11px; line-height: 1.6; }
+  .section-heading { margin-bottom: 10px; }
+  .section-card, .project, .timeline-card, .target-card, .learning-card, .education-card, .contact { padding: 12px 14px; }
+  .skill-group { padding: 10px 12px; }
+  .skill-icon { display: none; }
+  .skill-group h3 { margin: 0 0 6px; }
+  .tags span, .project-tags span, .focus-list span { padding: 1px 8px; }
+  .hero .focus-list { display: none; }
+  .project-grid { margin-top: 10px; }
+  .project-tags { margin-top: 10px; }
+  .job { padding: 8px 0; }
+  .context-note { margin-bottom: 4px; padding: 6px 10px; }
+  .side-stack { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+  .side-stack h2 { font-size: 14px; }
+  .info-row { padding: 4px 0; }
+  .contact-links { grid-template-columns: 1fr 1fr; }
+  .contact-links a { flex-direction: row; align-items: center; padding: 5px 10px; }
+  footer { display: none; }
+}
